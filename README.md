@@ -60,6 +60,8 @@ First run will prompt `wrangler login` with your Cloudflare account.
 - Demo Config tx: _fill in tx hash_
 - Demo launch tx (MyLaunchpadTEST / MLP): _fill in tx hash_
 - Demo buy tx: _fill in tx hash_
+- Graduation tx: https://sepolia-explorer.giwa.io/tx/0xfb60125a2e12f78673a98744f885099daae131bc05af85bd9b1d39418518fb1c
+  (block 44836465, status success, from mission wallet)
 - Token / curve addresses: _fill in after running_
 
 ## X post draft
