@@ -57,12 +57,15 @@ First run will prompt `wrangler login` with your Cloudflare account.
   MyLaunchpadTEST (MLP) launched, approval + buy of 1,000 MLP completed
   (partial fill to graduation target, remainder refunded), migrated to pool
   `0x0CC597B6830Fa8EA221a46E4116f3FD15f3E1c24`.
-- Demo Config tx: _fill in tx hash_
-- Demo launch tx (MyLaunchpadTEST / MLP): _fill in tx hash_
-- Demo buy tx: _fill in tx hash_
+- Demo Config tx: https://sepolia-explorer.giwa.io/tx/0xdb754510dae100f4507a8084cac11575f2d09cb285114391eb2e97160440d0a4
+- Demo launch tx (MyLaunchpadTEST / MLP): https://sepolia-explorer.giwa.io/tx/0xb6977634eb4d8f4265a81f32a2d17a7fce387275711372a349fff61fd3af3c45
+- WETH approval tx: https://sepolia-explorer.giwa.io/tx/0x1ea7c3e97962d8c556d1f28755ba93a2e74df909ed145c1bb59cfeb5c62f5b44
+- Demo buy tx (1,000 MLP): https://sepolia-explorer.giwa.io/tx/0x1c305eef2f77419c38945607801c13718888052912e6b9cdffbef73d43dc9851
 - Graduation tx: https://sepolia-explorer.giwa.io/tx/0xfb60125a2e12f78673a98744f885099daae131bc05af85bd9b1d39418518fb1c
   (block 44836465, status success, from mission wallet)
-- Token / curve addresses: _fill in after running_
+- Token: `0x15dCa231C0deA0894B3BEAD0fFc88d0115c0D250` · Curve/pool:
+  `0x75BD7bFa53aE2bd277fc8ef246557157D9bf0af0` · Graduated pool:
+  `0x0CC597B6830Fa8EA221a46E4116f3FD15f3E1c24`
 
 ## X post draft
 
@@ -71,5 +74,6 @@ First run will prompt `wrangler login` with your Cloudflare account.
 > Register a launch Config → launch a token → trade the bonding curve →
 > watch it graduate. Testnet only, wallet-signed, preview before every send.
 >
-> Demo token: MyLaunchpadTEST ($MLP)
+> Demo: MyLaunchpadTEST ($MLP) — Config 223, bought 1,000 MLP, graduated to a pool, all on-chain ✅
+> Repo: github.com/sumun2026/ammora-launchpad
 > #BuildInPublic #GIWA #Testnet
