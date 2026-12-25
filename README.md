@@ -53,9 +53,13 @@ First run will prompt `wrangler login` with your Cloudflare account.
   token launch, bonding-curve quote/trade, graduation status, all on
   GIWA Sepolia via `@ammora-protocol/sdk@0.4.4`.
 - Wallet used: `0x619dD70aF14f8047c4A53987972a5AA8e0ed085d`
-- Demo Config tx: _fill in after running_
-- Demo launch tx (MyLaunchpadTEST / MLP): _fill in after running_
-- Demo buy tx: _fill in after running_
+- Live run verified on GIWA Sepolia (2026-12-25): Config **223** registered,
+  MyLaunchpadTEST (MLP) launched, approval + buy of 1,000 MLP completed
+  (partial fill to graduation target, remainder refunded), migrated to pool
+  `0x0CC597B6830Fa8EA221a46E4116f3FD15f3E1c24`.
+- Demo Config tx: _fill in tx hash_
+- Demo launch tx (MyLaunchpadTEST / MLP): _fill in tx hash_
+- Demo buy tx: _fill in tx hash_
 - Token / curve addresses: _fill in after running_
 
 ## X post draft

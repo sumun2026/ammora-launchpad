@@ -5,6 +5,7 @@ import {
   connectWallet, parseConfigReceipt, parseLaunchReceipt, planMigrate, planTrade,
   previewConfig, previewLaunch, publicClient, readCurve, sendTx, waitReceipt, type UnsignedTx,
 } from './ammora';
+import type { AmmoraV4Config, AmmoraV4Segment } from '@ammora-protocol/sdk';
 import configDoc from './launch-config.json';
 
 const WETH: Address = '0x4200000000000000000000000000000000000006';
@@ -12,7 +13,7 @@ const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 // Raw integer units stay exact: JSON decimal strings -> bigint, never floats.
 function revive(value: unknown): unknown {
-  if (typeof value === 'string' && /^(0|[1-9]\d{15,})$/.test(value)) return BigInt(value);
+  if (typeof value === 'string' && /^\d+$/.test(value)) return BigInt(value);
   if (Array.isArray(value)) return value.map(revive);
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, revive(v)]));
   return value;
@@ -67,7 +68,7 @@ export default function App() {
         <p>Policy in <span className="mono">src/launch-config.json</span> (9-decimal token, WETH quote, owner/recipients = mission wallet). Preview simulates on-chain and shows the unsigned tx + REVIEW_HASH. Nothing sends until you confirm.</p>
         <button disabled={!!busy} onClick={() => run('config preview', async () => {
           const owner = needAccount();
-          const doc = revive(configDoc) as { config: never; segments: never[] };
+          const doc = revive(configDoc) as { config: AmmoraV4Config; segments: AmmoraV4Segment[] };
           const p = await previewConfig(doc.config, doc.segments, owner);
           setConfigPreview(p);
           say(`Config preview OK at block ${p.block}. REVIEW_HASH ${p.reviewHash}`);

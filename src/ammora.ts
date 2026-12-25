@@ -48,9 +48,33 @@ const CORE = {
   feePolicy: deployment.contracts.launch.feePolicy,
 };
 
+// NOTE: giwaSepoliaAutoRouteDeployment.chain is not a full viem chain object
+// (rpcUrls is a bare array) — always define our own chain above, never pass
+// deployment.chain to createPublicClient/createWalletClient.
+
+// GIWA Sepolia RPC rate-limits aggressively during verifiedBlock() checks.
+// Retry read-only public-client requests with backoff on rate-limit responses.
+async function fetchWithRetry(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      const res = await fetch(input, init);
+      if (res.status !== 429) {
+        const text = await res.clone().text().catch(() => '');
+        if (!/rate limit|exceeds defined limit/i.test(text)) return res;
+      }
+      lastError = new Error('GIWA RPC rate limit');
+    } catch (e) {
+      lastError = e;
+    }
+    await new Promise((r) => setTimeout(r, 800 * 2 ** attempt));
+  }
+  throw lastError instanceof Error ? lastError : new Error('GIWA RPC request failed after retries');
+}
+
 export const publicClient: PublicClient = createPublicClient({
   chain: giwaSepolia,
-  transport: http(RPC_URL),
+  transport: http(RPC_URL, { fetchFn: fetchWithRetry, retryCount: 0 }),
 });
 
 declare global {
@@ -159,7 +183,7 @@ export async function planTrade(curve: Address, direction: 'buy' | 'sell', amoun
   const plan = await sdk.planSwapExactInput({
     includedAmountIn: amountInRaw,
     baseForQuote: direction === 'sell',
-    allowPartialFill: false,
+    allowPartialFill: true,
     slippageBps: 100,
     recipient: account,
     deadline: BigInt(Math.floor(Date.now() / 1000) + 600),
